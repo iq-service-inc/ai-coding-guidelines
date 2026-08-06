@@ -61,6 +61,13 @@ mkdir -p ~/.claude && curl -sL https://raw.githubusercontent.com/iq-service-inc/
 
 > 已經有 `CLAUDE.md` 的 repo 也可以跑 `/init`，它會提出建議而不是覆蓋；但變更要當成 MR 來審。
 
+### Prompt 索引
+
+| Prompt | 什麼時候用 |
+|---|---|
+| [`prompts/claude-md-gap-check.md`](prompts/claude-md-gap-check.md) | 跑完 `/init` 之後，補上它掃不出來的禁區、地雷、規格出處 |
+| [`prompts/commit-message.md`](prompts/commit-message.md) | 改完 code 要 commit 前，產出 Conventional Commits 訊息 |
+
 ## 更新
 
 再跑一次安裝指令會**重複附加**。要更新請先把舊的段落從 `~/.claude/CLAUDE.md` 刪掉，再重跑。
