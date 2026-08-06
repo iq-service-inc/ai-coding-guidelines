@@ -52,6 +52,15 @@ mkdir -p ~/.claude && curl -sL https://raw.githubusercontent.com/iq-service-inc/
 | GitHub Copilot | `.github/copilot-instructions.md` |
 | Cursor | `.cursor/rules/` |
 
+## 專案層：怎麼幫一個 repo 寫 `CLAUDE.md`
+
+本 repo 這份是**全域行為規範**，管的是 AI 的通病。各 repo 自己的 `CLAUDE.md` 管的是「AI 不知道我們的事」，兩步就能生出來：
+
+1. 在 repo 根目錄開 Claude Code，跑 **`/init`** —— 它掃描 codebase 產出草稿（技術棧、build/test 指令、目錄結構，連 `.cursorrules` 與 `.github/copilot-instructions.md` 也會讀進來整併）
+2. 貼上 **[補漏檢查表 prompt](prompts/claude-md-gap-check.md)** —— 讓它自己砍廢話、補上 `/init` 掃不出來的（核心流程、規格出處、高風險區、禁區、已知地雷），並把不確定的一次問完
+
+> 已經有 `CLAUDE.md` 的 repo 也可以跑 `/init`，它會提出建議而不是覆蓋；但變更要當成 MR 來審。
+
 ## 更新
 
 再跑一次安裝指令會**重複附加**。要更新請先把舊的段落從 `~/.claude/CLAUDE.md` 刪掉，再重跑。
